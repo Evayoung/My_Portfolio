@@ -79,7 +79,7 @@ def get_github_snapshot() -> GitHubSnapshot:
             recent_commits=recent_commits,
             source="github",
         )
-    except (HTTPError, URLError, TimeoutError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"[github_service] API call failed: {exc} — falling back to static stats", file=sys.stderr)
         return GitHubSnapshot(
             username=username,

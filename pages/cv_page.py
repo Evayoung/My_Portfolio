@@ -14,7 +14,7 @@ import json
 
 try:
     from ..content import (
-        CV_BACKGROUND_URL, DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
+        CV_BACKGROUND_URL, PROFILE_IMAGE_URL, DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
         GITHUB_URL, LINKEDIN_URL, PHONE, SITE_URL, WHATSAPP, LOCATION, css_url,
     )
     from ..services.content_service import (
@@ -29,7 +29,7 @@ try:
     )
 except ImportError:
     from content import (
-        CV_BACKGROUND_URL, DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
+        CV_BACKGROUND_URL, PROFILE_IMAGE_URL, DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
         GITHUB_URL, LINKEDIN_URL, PHONE, SITE_URL, WHATSAPP, LOCATION, css_url,
     )
     from services.content_service import (
@@ -128,6 +128,7 @@ def cv_page() -> tuple[Any, ...]:
             title=f"Curriculum Vitae | {DEVELOPER_NAME_SHORT}",
             description=cv_meta["summary"][:160],
             keywords=["CV", "resume", "portfolio", "FastAPI", "Python", "AI", "Nigeria", "Ilorin", "developer"],
+            image=f"{SITE_URL}{PROFILE_IMAGE_URL}",
             url=f"{SITE_URL}/cv",
             twitter_creator="@evayoung",
         ),

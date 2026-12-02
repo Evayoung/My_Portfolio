@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from fasthtml.common import (
-    A, Article, Aside, Div, Footer, H1, H2, H3, H4, I, Li, Main,
-    Nav, NotStr, P, Section, Small, Span, Strong, Time, Title, Ul,
+    A, Article, Aside, Div, Footer, FtResponse, H1, H2, H3, H4, I, Li, Main,
+    Nav, NotStr, P, Section, Small, Span, Strong, Time, Ul,
 )
 from faststrap import Card, Col, Container, EmptyState, Icon, Row, SEO, ToggleGroup
 
@@ -14,14 +14,14 @@ try:
     from ..blog_content import BlogPost
     from ..content import (
         DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE,
-        EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL, SOCIAL_LINKS,
+        EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL, SOCIAL_LINKS, PROFILE_IMAGE_URL,
     )
     from ..services.content_service import get_blog_post, list_blog_categories, list_blog_posts
 except ImportError:
     from blog_content import BlogPost
     from content import (
         DEVELOPER_NAME, DEVELOPER_NAME_SHORT, DEVELOPER_ROLE,
-        EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL, SOCIAL_LINKS,
+        EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_URL, SOCIAL_LINKS, PROFILE_IMAGE_URL,
     )
     from services.content_service import get_blog_post, list_blog_categories, list_blog_posts
 try:
@@ -114,6 +114,7 @@ def blog_index_page(active_category: str = "all") -> tuple[Any, ...]:
                 "offline-first architecture, and building software in Nigeria."
             ),
             keywords=["FastHTML", "FastAPI", "AI", "Python", "blog", "developer"],
+            image=f"{SITE_URL}{PROFILE_IMAGE_URL}",
             url=f"{SITE_URL}/blog",
             og_type="website",
             twitter_creator="@evayoung",
@@ -162,8 +163,8 @@ def blog_index_page(active_category: str = "all") -> tuple[Any, ...]:
 def blog_post_page(slug: str) -> tuple[Any, ...]:
     post = get_blog_post(slug)
     if not post:
-        return (
-            Title("Post Not Found"),
+        return FtResponse((
+            *SEO(title="Post Not Found", robots="noindex, nofollow"),
             _page_nav("/blog"),
             Main(
                 Container(
@@ -180,7 +181,7 @@ def blog_post_page(slug: str) -> tuple[Any, ...]:
                 ),
                 cls="neo-app",
             ),
-        )
+        ), status_code=404)
 
     # Related posts (excluding current)
     related = [p for p in list_blog_posts() if p.slug != slug][:3]
@@ -198,6 +199,7 @@ def blog_post_page(slug: str) -> tuple[Any, ...]:
             title=f"{post.title} | {DEVELOPER_NAME_SHORT}",
             description=post.summary,
             keywords=list(post.tags) + ["Olorundare Micheal", "blog"],
+            image=f"{SITE_URL}{PROFILE_IMAGE_URL}",
             url=f"{SITE_URL}/blog/{post.slug}",
             article=True,
             og_type="article",

@@ -34,8 +34,8 @@
   .book-header-section > .container,
   .post-hero-strip > .container,
   .site-footer > .container {
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
   }
 
   .section-header {
@@ -60,7 +60,7 @@
   .post-author-card,
   .post-sidebar-card,
   .blog-card {
-    padding: 1rem;
+    padding: 0.9rem;
   }
 
   .post-body-container {
@@ -78,8 +78,8 @@
   .book-header-section > .container,
   .post-hero-strip > .container,
   .site-footer > .container {
-    padding-left: 0.95rem;
-    padding-right: 0.95rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 
   .cv-header-section,.book-header-section { padding:5.25rem 0 2.35rem; }
@@ -106,6 +106,48 @@
   }
 
   .post-body-container {
-    padding: 2rem 0.95rem 0;
+    padding: 2rem 0.75rem 0;
+  }
+
+  .blog-filter-group {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .blog-filter-group::-webkit-scrollbar { display: none; }
+  .blog-filter-group > * {
+    flex: 0 0 auto;
+    padding-right: 0.6rem !important;
+    padding-left: 0.6rem !important;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .content-section > .container,
+  .cv-header-section > .container,
+  .book-header-section > .container,
+  .post-hero-strip > .container,
+  .site-footer > .container,
+  .post-body-container {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .cv-work-body,
+  .cv-sidebar-card,
+  .cv-tool-block,
+  .cv-cert-row,
+  .book-connect-card,
+  .book-form-card,
+  .post-author-card,
+  .post-sidebar-card,
+  .blog-card {
+    padding: 0.75rem;
   }
 }

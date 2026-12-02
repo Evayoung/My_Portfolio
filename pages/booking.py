@@ -13,13 +13,13 @@ from faststrap import Card, Col, Container, FloatingLabel, Icon, Row, SEO
 try:
     from ..content import (
         DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
-        BOOKING_BACKGROUND_URL, LOCATION, SITE_URL, WHATSAPP, css_url,
+        BOOKING_BACKGROUND_URL, LOCATION, SITE_URL, WHATSAPP, PROFILE_IMAGE_URL, css_url,
     )
     from ..services.content_service import list_services
 except ImportError:
     from content import (
         DEVELOPER_NAME_SHORT, DEVELOPER_ROLE, EMAIL,
-        BOOKING_BACKGROUND_URL, LOCATION, SITE_URL, WHATSAPP, css_url,
+        BOOKING_BACKGROUND_URL, LOCATION, SITE_URL, WHATSAPP, PROFILE_IMAGE_URL, css_url,
     )
     from services.content_service import list_services
 try:
@@ -71,6 +71,7 @@ def booking_page() -> tuple[Any, ...]:
             ),
             keywords=["hire developer", "book developer", "FastAPI consultant", "AI engineer Nigeria",
                       "project brief", "Micheal Olorundare"],
+            image=f"{SITE_URL}{PROFILE_IMAGE_URL}",
             url=f"{SITE_URL}/book",
         ),
         _book_nav(),
@@ -83,8 +84,7 @@ def booking_page() -> tuple[Any, ...]:
                         Span("CONSULTATION", cls="modal-kicker"),
                         H1("Let's Talk About Your Project", cls="book-header-title"),
                         P(
-                            "Send a project brief below or reach out directly via WhatsApp. "
-                            "I respond within 24 hours.",
+                            "Share a project brief or choose a contact method. Replies within 24 hours.",
                             cls="book-header-sub",
                         ),
                         cls="text-center book-header-content",
@@ -108,8 +108,6 @@ def booking_page() -> tuple[Any, ...]:
                                     ),
                                     Div(
                                         H3("WhatsApp", cls="book-connect-title"),
-                                        P("Quickest way to reach me. Start a conversation now.",
-                                          cls="book-connect-copy"),
                                     ),
                                     cls="book-connect-row",
                                 ),

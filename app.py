@@ -47,9 +47,9 @@ app.hdrs = app.hdrs + [
     # Author
     Meta(name="author", content="Olorundare Micheal Babawale"),
     # Custom stylesheet
-    Link(rel="stylesheet", href="/assets/custom.css?v=20260426b"),
+    Link(rel="stylesheet", href="/assets/custom.css?v=20261202c"),
     # Custom JS (deferred)
-    Script(src="/assets/custom.js?v=20260415", defer=True),
+    Script(src="/assets/custom.js?v=20261202c", defer=True),
 ]
 
 setup_routes(app, BASE_DIR / "assets")

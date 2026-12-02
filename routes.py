@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time as _time
 import logging
+from xml.sax.saxutils import escape as _xml_escape
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote_plus
@@ -412,7 +413,7 @@ def setup_routes(app: Any, asset_dir: Path) -> None:
         project_paths = [f"/project/{project.slug}" for project in list_projects()]
         urls = static_paths + blog_paths + project_paths
         items = "".join(
-            f"<url><loc>{SITE_URL}{path}</loc></url>"
+            f"<url><loc>{_xml_escape(SITE_URL + path)}</loc></url>"
             for path in urls
         )
         xml = (

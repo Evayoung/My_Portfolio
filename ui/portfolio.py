@@ -61,7 +61,7 @@ def _project_card(project: Any, span: str) -> Col:
     return Col(
         Card(
             Div(
-                Img(src=project.image, alt=project.title, cls="project-image", loading="lazy"),
+                Img(src=project.image, alt=project.title, cls="project-image", loading="lazy", width=640, height=400),
                 Div(cls="project-image-overlay"),
                 Div(*hover_buttons, cls="project-hover-layer"),
                 cls="project-image-wrap",

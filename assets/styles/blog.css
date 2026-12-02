@@ -2,7 +2,7 @@
 .blog-index-title { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:700; margin:0 0 0.5rem; }
 .blog-index-sub { color:var(--text-soft); font-size:1.05rem; max-width:48ch; margin:0 auto; }
 .blog-filter-group { display:flex !important; gap:0.65rem; background:transparent; }
-.blog-filter-btn { border-radius:0.7rem !important; border:1px solid rgba(74,208,255,0.2) !important; background:rgba(255,255,255,0.04) !important; color:var(--text-soft) !important; font-size:0.86rem; font-weight:600; padding:0.5rem 1rem !important; transition:all 0.18s; }
+.blog-filter-btn { border-radius:0.7rem !important; border:1px solid rgba(74,208,255,0.2) !important; background:rgba(255,255,255,0.04) !important; color:var(--text-soft) !important; font-size:0.86rem; font-weight:600; padding:0.5rem 1rem !important; transition:background-color 0.18s, border-color 0.18s, color 0.18s; }
 .blog-filter-btn.active,.blog-filter-btn:hover { background:rgba(74,208,255,0.12) !important; border-color:var(--cyan) !important; color:var(--cyan) !important; }
 .blog-card-link { display:block; height:100%; text-decoration:none; color:inherit; }
 .blog-card { background:var(--bg-elevated); border:1px solid rgba(74,208,255,0.12); border-radius:1rem; padding:1.4rem; transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; height:100%; }

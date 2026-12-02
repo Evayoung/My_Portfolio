@@ -8,17 +8,17 @@ from fasthtml.common import *
 from faststrap import Col, Container, EmptyState, Icon, Row, SEO
 
 try:
-    from ..content import BOOKING_BACKGROUND_URL, DEVELOPER_NAME_SHORT, SITE_URL, css_url
+    from ..content import BOOKING_BACKGROUND_URL, DEVELOPER_NAME_SHORT, SITE_URL, PROFILE_IMAGE_URL, css_url
     from ..ui.shared import inner_page_footer, shared_inner_nav
 except ImportError:
-    from content import BOOKING_BACKGROUND_URL, DEVELOPER_NAME_SHORT, SITE_URL, css_url
+    from content import BOOKING_BACKGROUND_URL, DEVELOPER_NAME_SHORT, SITE_URL, PROFILE_IMAGE_URL, css_url
     from ui.shared import inner_page_footer, shared_inner_nav
 
 
 def project_detail_page(project: Any | None) -> Any:
     if not project:
-        return (
-            Title("Project Not Found"),
+        return FtResponse((
+            *SEO(title="Project Not Found", robots="noindex, nofollow"),
             shared_inner_nav("/"),
             Main(
                 Container(
@@ -34,12 +34,13 @@ def project_detail_page(project: Any | None) -> Any:
                 ),
                 cls="neo-app",
             ),
-        )
+        ), status_code=404)
 
     return (
         *SEO(
             title=f"{project.title} | {DEVELOPER_NAME_SHORT}",
             description=project.summary,
+            image=f"{SITE_URL}{PROFILE_IMAGE_URL}",
             url=f"{SITE_URL}/project/{project.slug}",
             keywords=list(project.tech) + ["portfolio", "project"],
         ),
@@ -70,6 +71,9 @@ def project_detail_page(project: Any | None) -> Any:
                             Img(
                                 src=project.image,
                                 alt=project.title,
+                                width=1200,
+                                height=750,
+                                loading="lazy",
                                 cls="project-image w-100 rounded-4 mb-4",
                                 style="max-height:400px;object-fit:cover;",
                             ),

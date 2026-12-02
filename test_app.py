@@ -40,6 +40,58 @@ def test_core_routes_render() -> None:
         assert response.status_code == 200
 
 
+def test_public_pages_include_share_images_and_canonical_metadata() -> None:
+    for route in ("/", "/blog", "/cv", "/book"):
+        html = client.get(route).text
+        assert 'property="og:image"' in html
+        assert 'name="twitter:card"' in html
+        assert 'rel="canonical"' in html
+
+
+def test_sitemap_is_well_formed_xml() -> None:
+    import xml.etree.ElementTree as ET
+
+    response = client.get("/sitemap.xml")
+    assert response.headers["content-type"].startswith("application/xml")
+    root = ET.fromstring(response.text)
+    assert root.tag.endswith("urlset")
+
+
+def test_missing_public_content_returns_a_noindex_404() -> None:
+    for route in ("/blog/not-a-real-post", "/project/not-a-real-project"):
+        response = client.get(route)
+        assert response.status_code == 404
+        assert 'name="robots" content="noindex, nofollow"' in response.text
+
+
+def test_supabase_read_failure_uses_bundled_public_content(monkeypatch) -> None:
+    from services import content_service
+
+    monkeypatch.setattr(content_service, "_supabase_public_read_is_configured", lambda: True)
+
+    def unavailable(*args, **kwargs):
+        raise OSError("offline")
+
+    monkeypatch.setattr(content_service, "_rest_request", unavailable)
+    assert content_service.list_projects() == content_service.PROJECTS
+
+
+def test_github_failure_uses_editorial_stats(monkeypatch) -> None:
+    from services import github_service
+    from content import ABOUT_STATS
+
+    def unavailable(*args, **kwargs):
+        raise OSError("offline")
+
+    monkeypatch.setattr(github_service, "_request", unavailable)
+    github_service.get_github_snapshot.cache_clear()
+    try:
+        assert github_service.get_github_snapshot().source == "fallback"
+        assert github_service.get_about_stats() == ABOUT_STATS
+    finally:
+        github_service.get_github_snapshot.cache_clear()
+
+
 def test_home_contains_key_sections() -> None:
     response = client.get("/")
     html = response.text
@@ -51,6 +103,14 @@ def test_home_contains_key_sections() -> None:
     assert "CV Zone" in html
     assert "Let's Talk" in html
     assert "Recent Commits" in html or "Active SaaS Products" in html
+    assert 'aria-label="Scroll to About Me"' in html
+
+
+def test_booking_contact_choices_are_concise() -> None:
+    html = client.get("/book").text
+    assert "Share a project brief or choose a contact method." in html
+    assert "Chat Now" in html
+    assert "Quickest way to reach me. Start a conversation now." not in html
 
 
 def test_filter_fragment_changes_projects() -> None:
@@ -166,7 +226,8 @@ def test_missing_content_pages_render_faststrap_empty_states() -> None:
     for route, marker in pages.items():
         response = client.get(route)
         html = response.text
-        assert response.status_code == 200
+        assert response.status_code == 404
+        assert 'name="robots" content="noindex, nofollow"' in html
         assert marker in html
         assert f'<h4 class="mb-2">{marker}</h4>' in html
         assert 'text-muted mb-4' in html
@@ -217,7 +278,20 @@ def test_project_detail_uses_mobile_safe_detail_layout() -> None:
     assert "project-detail-actions" in html
 
 
-def test_print_cv_uses_structured_cv_content() -> None:
+def test_print_cv_uses_structured_cv_content(monkeypatch) -> None:
+    import cv_content
+    import route_fragments
+
+    for name, value in (
+        ("list_work_history", cv_content.WORK_HISTORY),
+        ("list_education", cv_content.EDUCATION),
+        ("list_certifications", cv_content.CERTIFICATIONS),
+        ("list_competencies", cv_content.COMPETENCIES),
+        ("list_core_skills", cv_content.CORE_SKILLS),
+        ("list_tool_categories", cv_content.TOOLS_GRID),
+        ("list_languages", cv_content.LANGUAGES),
+    ):
+        monkeypatch.setattr(route_fragments, name, lambda value=value: value)
     response = client.get("/cv/print")
     html = response.text
     assert response.status_code == 200

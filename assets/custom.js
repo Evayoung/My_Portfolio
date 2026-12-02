@@ -9,6 +9,8 @@ function initLoader() {
 function initRoleMorph() {
   const node = document.getElementById("hero-role");
   if (!node) return;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motionPreference.matches || !Element.prototype.animate) return;
   let roleTitles = [];
   try {
     roleTitles = JSON.parse(node.dataset.roleTitles || "[]");
@@ -78,6 +80,7 @@ function initReveal() {
 }
 
 function initHeroMotion() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const particles = document.getElementById("hero-particles");
   const tilt = document.querySelector(".tilt-card");
   if (!particles && !tilt) return;
